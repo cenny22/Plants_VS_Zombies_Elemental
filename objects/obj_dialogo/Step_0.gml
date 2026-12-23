@@ -19,11 +19,12 @@ personagem_atual = dados.personagem;
 if (!som_iniciado)
 {
     var tempo_inicio = 0;
+    som_voz_atual = noone; // Padrão: silêncio (inclui Dr. Zumbão e outros)
 
     if (personagem_atual == "penny")
     {
         som_voz_atual = Penny;
-        
+
         // Tempos possíveis da Penny: 0.00s, 4.00s, 10.50s e 12.63s
         var tempos_penny = [0.00, 4.00, 10.50, 12.63];
         tempo_inicio = tempos_penny[irandom(array_length(tempos_penny) - 1)];
@@ -31,10 +32,14 @@ if (!som_iniciado)
     else if (personagem_atual == "dave")
     {
         som_voz_atual = Dave;
-        
+
         // Tempos possíveis do Dave: 0.00s, 2.20s, 6.18s e 60.00s
         var tempos_dave = [0.00, 2.20, 6.18, 60.00];
         tempo_inicio = tempos_dave[irandom(array_length(tempos_dave) - 1)];
+    }
+    else if (personagem_atual == "Dr. Zumbão")
+    {
+        som_voz_atual = noone;
     }
 
     if (som_voz_atual != noone)

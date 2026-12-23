@@ -186,6 +186,23 @@ function scr_dialogo()
                 }
             ];
         break;
+		
+		        case Room_fase30_planta: 
+            texto = [
+                {
+                    personagem: "Dr. Zumbão",
+                    fala: "Vocês não compreenderam ainda? tudo que vocês fazem é andar em círculos, como uma cobra que morde a própria cauda..."
+                },
+                {
+                    personagem: "dave",
+                    fala: "Por que alguém morderia a própria cauda? "
+                },
+				{
+					personagem: "penny",
+					fala: "Usuário Dave, ele fez uma metáfora."
+				}
+            ];
+        break;
 
         default: // Caso a room não esteja listada, carrega um texto padrão
             texto = [

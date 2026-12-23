@@ -66,6 +66,13 @@ if (personagem_atual == "penny")
     draw_set_color(c_red);
 }
 
+if (personagem_atual == "Dr. Zumbão")
+{
+    nome_personagem = "Dr. Zumbão";
+    draw_set_font(fnt_pvz);
+    draw_set_color(c_red);
+}
+
 draw_text(
     bx - largura / 2 + 30,
     by - altura / 2 + 15,

@@ -1,4 +1,3 @@
-// Herda vida, paralisia e variáveis do obj_zumbi_parent
 event_inherited();
 
 eh_animal = true;
@@ -7,13 +6,12 @@ hp_maximo = 3500;
 
 vel = -1.5;
 velocidade_salva = vel;
-speed = vel; 
+hspeed = 0;
+speed = 0;
 
-// Configuração do Timer de Caminhada
-tempo_caminhada = 5; // Tempo em segundos andando até parar
+// Posição X dentro do mapa onde ela entra e para (ajuste conforme seu grid/room)
+x_parada = room_width - 240;
+
 parado = false;
-
-cooldown_ataque = 10; 
-
-// Dispara o alarme de parada
-alarm[1] = game_get_speed(gamespeed_fps) * tempo_caminhada;
+cooldown_ataque = 10;
+alarm[0] = -1; // Só começa a contar depois que ela entrar e parar

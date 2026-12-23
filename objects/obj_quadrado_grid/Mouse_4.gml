@@ -60,15 +60,16 @@ if (!veio_da_esteira)
 }
 
 // ============================================================
-// REGRA ESPECIAL DO COVACEPS: SÓ PODE SER PLANTADO SOBRE COVA
+// REGRA ESPECIAL (COVACEPS E ENROSCACOVA): SÓ SOBRE COVA
 // ============================================================
 
-var cova_alvo = noone;
+var precisa_de_cova = (objeto_planta == obj_cova_infectada)
+    || (object_exists(obj_enroscacovas_cova) && objeto_planta == obj_enroscacovas_cova);
 
-if (objeto_planta == obj_cova_infectada)
+if (precisa_de_cova)
 {
     // Procura cova na posição exata do quadrado ou sobreposta ao quadrado
-    cova_alvo = instance_position(x, y, obj_cova_sono);
+    var cova_alvo = instance_position(x, y, obj_cova_sono);
 
     if (cova_alvo == noone)
     {
@@ -81,7 +82,7 @@ if (objeto_planta == obj_cova_infectada)
         exit;
     }
 
-    // Destrói a cova antes de criar a cova infectada no lugar
+    // Destrói a cova antes de criar a planta no lugar
     instance_destroy(cova_alvo);
 }
 

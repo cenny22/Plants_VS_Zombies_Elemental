@@ -119,7 +119,7 @@ function plantas_criar_catalogo()
             sprite: object_get_sprite(obj_enroscacovas_cova),
             custo: 50,
             recarga: 20.0,
-            desbloqueada_inicial: 0
+            desbloqueada_inicial: 1
         },
         triplervilha: {
             nome: "Triplervilha",

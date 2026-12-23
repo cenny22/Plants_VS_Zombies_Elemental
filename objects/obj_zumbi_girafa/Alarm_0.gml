@@ -11,6 +11,5 @@ if (parado) {
         }
     }
 
-    // Reagenda o ataque para daqui a 20s
     alarm[0] = game_get_speed(gamespeed_fps) * cooldown_ataque;
 }
