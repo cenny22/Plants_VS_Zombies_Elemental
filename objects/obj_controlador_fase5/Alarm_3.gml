@@ -8,9 +8,9 @@ if (global.fase_iniciada)
     var pos_x = room_width + 50; // Nasce na borda direita da tela
     
     // Altura da 2ª Fileira (substitua pelo Y exato da sua fileira 2)
-    var y_fileira2 = 300; 
+    var y_fileira2 = 288; 
     // Altura da 4ª Fileira (substitua pelo Y exato da sua fileira 4)
-    var y_fileira4 = 558; 
+    var y_fileira4 = 545; 
 
     // Cria o primeiro galinheiro na 2ª fileira
     instance_create_layer(pos_x, y_fileira2, "Instances", obj_zumbi_galinheiro);

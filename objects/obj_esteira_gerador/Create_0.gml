@@ -1,24 +1,19 @@
-// 0. Garante aleatoriedade real em toda partida
 randomize();
 
-// 1. Configurações globais do modo esteira
 global.modo_esteira = true;
 global.fase_iniciada = true;
+global.pacote_atual_esteira = noone;
 
-// 2. Lista ponderada: Disparervilha e Duplervilha aparecem mais vezes para aumentar a chance
 plantas_fase15 = [
-    "disparervilha", "disparervilha", "disparervilha", "disparervilha", // Maior chance
-    "duplervilha",   "duplervilha",   "duplervilha",                   // Segunda maior chance
+    "disparervilha", "disparervilha", "disparervilha", "disparervilha",
+    "duplervilha",   "duplervilha",   "duplervilha",
     "noz", "noz",
     "batatamina", "batatamina",
     "esparabalde",
-    "repepecao",
+    "repelecao",
     "covaceps",
     "ervaespinho"
 ];
 
-// 3. Tempo em segundos para gerar o próximo pacote
-tempo_spawn = 3; 
-
-// 4. Inicia o Alarm
+tempo_spawn = 3;
 alarm[0] = game_get_speed(gamespeed_fps) * tempo_spawn;

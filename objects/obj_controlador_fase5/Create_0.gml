@@ -1,5 +1,11 @@
 #region CREATE
 
+fila_horda_restante = 0;
+fila_horda_tabela = [];
+fila_horda_intervalo = room_speed * 0.6; // Intervalo entre cada zumbi da fila (~0.6s)
+fila_horda_espaco_x = 0;
+
+
 global.sois = 100;
 global.fase_iniciada = false;
 global.planta_selecionada = noone; 

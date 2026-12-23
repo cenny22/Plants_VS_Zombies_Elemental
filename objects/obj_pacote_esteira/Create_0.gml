@@ -1,3 +1,6 @@
-planta_tipo = "ervilha"; // Valor padrão
-velocidade_esteira = 1.5; // Velocidade em que o pacote desliza
+planta_tipo = "disparervilha";
+velocidade_esteira = 1.5;
 selecionado = false;
+
+// Define sprite inicial já no Create para máscara de clique funcionar sempre
+sprite_index = Sprite14;

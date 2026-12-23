@@ -1,8 +1,8 @@
 {
   "$GMSprite":"v2",
   "%Name":"Sprite49",
-  "bboxMode":0,
-  "bbox_bottom":99,
+  "bboxMode":2,
+  "bbox_bottom":83,
   "bbox_left":6,
   "bbox_right":125,
   "bbox_top":14,

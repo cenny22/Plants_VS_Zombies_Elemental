@@ -28,10 +28,21 @@ if (global.fase_iniciada)
     if (quantidade > 0)
     {
         zumbis_mortos_horda_inicio = global.zumbis_mortos;
-        
-        repeat (quantidade)
+
+        // Horda final (etapa 6) vem em fila, um atrás do outro
+        if (fase_etapa == 6)
         {
-            script_execute(scr_spawn_zumbi_tipo, tabela_zumbis);
+            fila_horda_tabela = tabela_zumbis;
+            fila_horda_restante = quantidade;
+            fila_horda_espaco_x = 0;
+            alarm[4] = 1; // Inicia a fila pelo Alarm 4
+        }
+        else
+        {
+            repeat (quantidade)
+            {
+                script_execute(scr_spawn_zumbi_tipo, tabela_zumbis);
+            }
         }
 
         // Ativa a mensagem na tela por 3 segundos (apenas a partir da Horda 1)

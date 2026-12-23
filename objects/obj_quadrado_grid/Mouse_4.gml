@@ -36,17 +36,53 @@ if (is_undefined(dados))
 }
 
 // ============================================================
-// VERIFICAR SÓIS NOVAMENTE
+// VERIFICAR SE VEIO DA ESTEIRA
 // ============================================================
 
-if (!variable_global_exists("sois"))
+var veio_da_esteira = (variable_global_exists("pacote_atual_esteira") && instance_exists(global.pacote_atual_esteira))
+    || (variable_global_exists("modo_esteira") && global.modo_esteira && global.barra_selecionada == noone);
+
+// ============================================================
+// VERIFICAR SÓIS (APENAS QUANDO NÃO VIER DA ESTEIRA)
+// ============================================================
+
+if (!veio_da_esteira)
 {
-    exit;
+    if (!variable_global_exists("sois"))
+    {
+        exit;
+    }
+
+    if (global.sois < dados.custo)
+    {
+        exit;
+    }
 }
 
-if (global.sois < dados.custo)
+// ============================================================
+// REGRA ESPECIAL DO COVACEPS: SÓ PODE SER PLANTADO SOBRE COVA
+// ============================================================
+
+var cova_alvo = noone;
+
+if (objeto_planta == obj_cova_infectada)
 {
-    exit;
+    // Procura cova na posição exata do quadrado ou sobreposta ao quadrado
+    cova_alvo = instance_position(x, y, obj_cova_sono);
+
+    if (cova_alvo == noone)
+    {
+        cova_alvo = instance_place(x, y, obj_cova_sono);
+    }
+
+    // Se não houver cova neste quadrado, não permite plantar no chão
+    if (cova_alvo == noone)
+    {
+        exit;
+    }
+
+    // Destrói a cova antes de criar a cova infectada no lugar
+    instance_destroy(cova_alvo);
 }
 
 // ============================================================
@@ -68,13 +104,23 @@ if (planta_criada == noone)
 // Garantir origem no centro
 planta_criada.image_xoffset = 0;
 planta_criada.image_yoffset = 0;
-// ============================================================
-// DESCONTAR SÓIS IMEDIATAMENTE (COMO JÁ ERA ANTES)
-// ============================================================
-global.sois -= dados.custo;
 
 // ============================================================
-// PREPARAR TIMER DE MONITORAMENTO (0.2 SEGUNDOS)
+// DESCONTAR SÓIS OU CONSUMIR PACOTE DA ESTEIRA
+// ============================================================
+
+if (!veio_da_esteira)
+{
+    global.sois -= dados.custo;
+}
+else if (variable_global_exists("pacote_atual_esteira") && instance_exists(global.pacote_atual_esteira))
+{
+    instance_destroy(global.pacote_atual_esteira);
+    global.pacote_atual_esteira = noone;
+}
+
+// ============================================================
+// PREPARAR TIMER DE MONITORAMENTO (0.05 SEGUNDOS)
 // ============================================================
 
 if (!variable_instance_exists(self, "timer_cooldown_pendente")) 

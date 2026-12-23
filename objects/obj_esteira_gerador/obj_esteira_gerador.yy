@@ -9,8 +9,8 @@
   "name":"obj_esteira_gerador",
   "overriddenProperties":[],
   "parent":{
-    "name":"Plants VS Zombies Elemental",
-    "path":"Plants VS Zombies Elemental.yyp",
+    "name":"Sons",
+    "path":"folders/Sons.yy",
   },
   "parentObjectId":null,
   "persistent":false,

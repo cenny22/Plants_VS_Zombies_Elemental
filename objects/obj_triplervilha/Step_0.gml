@@ -67,7 +67,7 @@ if (zumbi_na_linha && pode_atirar) {
     instance_create_layer(x + 20, y - distancia_fileira, "Instances", obj_ervilha_fogo);
     
     // Tiro da fileira do MEIO (Atual)
-    instance_create_layer(x + 20, y, "Instances", obj_ervilha_fogo);
+    instance_create_layer(x + 20, y, "Instances", obj_ervilha);
     
     // Tiro da fileira de BAIXO
     instance_create_layer(x + 20, y + distancia_fileira, "Instances", obj_ervilha_fogo);

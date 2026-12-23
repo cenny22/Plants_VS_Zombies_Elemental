@@ -1,33 +1,42 @@
-// ====================================================================
-// 1. ESTADO GLOBAL DA PARTIDA
-// ====================================================================
+#region CREATE
+
+global.sois = 100;
+global.fase_iniciada = true;
+global.planta_selecionada = noone;
+global.barra_selecionada = noone;
+
+if (!variable_global_exists("plantas_escolhidas") || !ds_exists(global.plantas_escolhidas, ds_type_list)) {
+    global.plantas_escolhidas = ds_list_create();
+}
+
+ds_list_clear(global.plantas_escolhidas);
+repeat (7) {
+    ds_list_add(global.plantas_escolhidas, "covaceps");
+}
+
 global.zumbis_mortos = 0;
-global.sois = 50; 
-global.fase_iniciada = false;
-global.planta_selecionada = noone; 
 
-global.plantas_escolhidas = ds_list_create();
+tempo_fase = room_speed * 45;
 
-// ====================================================================
-// 2. CONTROLE DE PROGRESSO DA FASE 4
-// ====================================================================
-zumbis_nascidos = 0;
-total_fase = 25; // Meta de zumbis para vencer esta fase
+zumbi_inicial = [obj_zumbi_basico];
+zumbis_horda1 = [obj_zumbi_basico, obj_zumbi_cone, obj_zumbi_basico];
+zumbis_horda2 = [obj_zumbi_basico, obj_zumbi_balde];
+zumbis_horda3 = [obj_zumbi_cone, obj_zumbi_balde, obj_zumbi_basico, obj_zumbi_basico, obj_zumbi_balde];
+zumbis_intermediarios = [obj_zumbi_basico];
 
-// ====================================================================
-// 3. COORDENADAS DE NASCIMENTO (SPAWN)
-// ====================================================================
-posicao_spawn_x = room_width + 60; 
+qtd_horda1 = 5;
+qtd_horda2 = 5;
+qtd_horda3 = 5;
 
-fileiras_y[0] = 177; 
-fileiras_y[1] = 304;
-fileiras_y[2] = 433;
-fileiras_y[3] = 560;
-fileiras_y[4] = 689;
+fase_etapa = 1;
+zumbis_mortos_horda_inicio = 0;
+fase_vencida = false;
 
-// ====================================================================
-// 4. SEGURANÇA DOS ALARMES
-// ====================================================================
-alarm[0] = -1;
-alarm[1] = -1;
-horda_iniciada = false;
+progresso_barra = 0;
+aviso_horda_timer = 0;
+
+alarm[0] = room_speed * 3;
+alarm[1] = room_speed * 10;
+alarm[2] = tempo_fase;
+
+#endregion

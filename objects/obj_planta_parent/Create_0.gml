@@ -1,3 +1,6 @@
+planta_criada_em = current_time;
+
+
 hp = 100;
 var x1 = 585;
 var y1 = 81;

@@ -1,5 +1,4 @@
-// Ajuste os nomes dos sprites para corresponderem aos seus assets
-if (planta_tipo == "disparervilha") sprite_index = Sprite14;
+if (planta_tipo == "disparervilha" || planta_tipo == "disparaervilha") sprite_index = Sprite14;
 else if (planta_tipo == "covaceps") sprite_index = Sprite75;
 else if (planta_tipo == "noz") sprite_index = Sprite23;
 else if (planta_tipo == "batatamina") sprite_index = spr_batata_mina_charged;
