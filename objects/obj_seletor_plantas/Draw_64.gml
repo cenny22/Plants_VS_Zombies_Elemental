@@ -45,19 +45,29 @@ if (planta_inspecionada_id != "") {
         draw_text_ext(painel_x + 128, painel_y + 42, desc_p, 18, painel_w - 150);
 
         // Botão para adicionar/remover da barra de 7 plantas
-        var ja_na_barra = (ds_list_find_index(global.plantas_escolhidas, planta_inspecionada_id) != -1);
-        var texto_btn = ja_na_barra ? "Remover" : "Escolher";
+        var pode_usar_no_painel = true;
+        if (planta_inspecionada_id == "girassol" && room == Room_fase28_planta) {
+            pode_usar_no_painel = false;
+        }
+        if (room == Room_fase29_planta && planta_inspecionada_id != "trepaervilha") {
+            pode_usar_no_painel = false;
+        }
 
-        draw_set_color(ja_na_barra ? c_maroon : c_green);
-        draw_rectangle(btn_x1, btn_y1, btn_x2, btn_y2, false);
-        draw_set_color(c_white);
-        draw_rectangle(btn_x1, btn_y1, btn_x2, btn_y2, true);
+        if (pode_usar_no_painel) {
+            var ja_na_barra = (ds_list_find_index(global.plantas_escolhidas, planta_inspecionada_id) != -1);
+            var texto_btn = ja_na_barra ? "Remover" : "Escolher";
 
-        draw_set_halign(fa_center);
-        draw_set_valign(fa_middle);
-        draw_text((btn_x1 + btn_x2) * 0.5, (btn_y1 + btn_y2) * 0.5, texto_btn);
-        draw_set_halign(fa_left);
-        draw_set_valign(fa_top);
+            draw_set_color(ja_na_barra ? c_maroon : c_green);
+            draw_rectangle(btn_x1, btn_y1, btn_x2, btn_y2, false);
+            draw_set_color(c_white);
+            draw_rectangle(btn_x1, btn_y1, btn_x2, btn_y2, true);
+
+            draw_set_halign(fa_center);
+            draw_set_valign(fa_middle);
+            draw_text((btn_x1 + btn_x2) * 0.5, (btn_y1 + btn_y2) * 0.5, texto_btn);
+            draw_set_halign(fa_left);
+            draw_set_valign(fa_top);
+        }
     }
 } else {
     draw_set_color(c_ltgray);
@@ -98,6 +108,12 @@ for (var i = 0; i < array_length(lista_ids_plantas); i++) {
     var desbloqueada = false;
     if (variable_global_exists("plantas_liberadas") && ds_exists(global.plantas_liberadas, ds_type_map)) {
         desbloqueada = (ds_map_find_value(global.plantas_liberadas, id_p) == true);
+    }
+    if (id_p == "girassol" && room == Room_fase28_planta) {
+        desbloqueada = false;
+    }
+    if (room == Room_fase29_planta) {
+        desbloqueada = (id_p == "trepaervilha");
     }
 
     var na_barra = (ds_list_find_index(global.plantas_escolhidas, id_p) != -1);

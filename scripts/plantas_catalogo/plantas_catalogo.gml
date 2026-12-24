@@ -11,7 +11,7 @@ function plantas_criar_catalogo()
             sprite: object_get_sprite(obj_disparervilha),
             custo: 100,
             recarga: 7.5,
-            desbloqueada_inicial: true
+            desbloqueada_inicial: 1
         },
         girassol: {
             nome: "Girassol",
@@ -20,7 +20,7 @@ function plantas_criar_catalogo()
             sprite: object_get_sprite(obj_girassol),
             custo: 50,
             recarga: 7.5,
-            desbloqueada_inicial: 1
+            desbloqueada_inicial: 0
         },
         noz: {
             nome: "Noz",
@@ -29,7 +29,7 @@ function plantas_criar_catalogo()
             sprite: object_get_sprite(obj_noz_obstaculo),
             custo: 50,
             recarga: 15.0,
-            desbloqueada_inicial: 1
+            desbloqueada_inicial: 0
         },
         ervaespinho: {
             nome: "Erva Espinho",
@@ -38,7 +38,7 @@ function plantas_criar_catalogo()
             sprite: object_get_sprite(obj_ervaespinho),
             custo: 100,
             recarga: 7.5,
-            desbloqueada_inicial: 1
+            desbloqueada_inicial: 0
         },
         batatamina: {
             nome: "Batata Mina",
@@ -47,7 +47,7 @@ function plantas_criar_catalogo()
             sprite: spr_batata_mina_charged,
             custo: 25,
             recarga: 20.0,
-            desbloqueada_inicial: 1
+            desbloqueada_inicial: 0
         },
         esparabalde: {
             nome: "Esparabalde",
@@ -56,7 +56,7 @@ function plantas_criar_catalogo()
             sprite: object_get_sprite(obj_esparabalde),
             custo: 75,
             recarga: 15.0,
-            desbloqueada_inicial: 1
+            desbloqueada_inicial: 0
         },
         repelecao: {
             nome: "Repele-Cão",
@@ -65,7 +65,7 @@ function plantas_criar_catalogo()
             sprite: object_get_sprite(obj_repele_cao),
             custo: 75,
             recarga: 15.0,
-            desbloqueada_inicial: 1
+            desbloqueada_inicial: 0
         },
         duplervilha: {
             nome: "Duplervilha",
@@ -74,7 +74,7 @@ function plantas_criar_catalogo()
             sprite: object_get_sprite(obj_duplervilha),
             custo: 175,
             recarga: 10.0,
-            desbloqueada_inicial: 1
+            desbloqueada_inicial: 0
         },
         covaceps: {
             nome: "Covaceps",
@@ -83,7 +83,7 @@ function plantas_criar_catalogo()
             sprite: object_get_sprite(obj_covaceps),
             custo: 50,
             recarga: 90.0,
-            desbloqueada_inicial: 1
+            desbloqueada_inicial: 0
         },
         veudenoiva: {
             nome: "Véu de Noiva",
@@ -92,7 +92,7 @@ function plantas_criar_catalogo()
             sprite: object_get_sprite(obj_veudenoiva),
             custo: 150,
             recarga: 7.5,
-            desbloqueada_inicial: 1
+            desbloqueada_inicial: 0
         },
         broto: {
             nome: "Broto Florescedor",
@@ -101,7 +101,7 @@ function plantas_criar_catalogo()
             sprite: object_get_sprite(obj_brotoflorescedor),
             custo: 75,
             recarga: 5.0,
-            desbloqueada_inicial: 1
+            desbloqueada_inicial: 0
         },
         morcegarrador: {
             nome: "Morcegarrador",
@@ -110,7 +110,7 @@ function plantas_criar_catalogo()
             sprite: object_get_sprite(obj_morcegarrador),
             custo: 100,
             recarga: 40.0,
-            desbloqueada_inicial: 1
+            desbloqueada_inicial: 0
         },
         enroscacovas: {
             nome: "Enroscacovas",
@@ -119,7 +119,7 @@ function plantas_criar_catalogo()
             sprite: object_get_sprite(obj_enroscacovas_cova),
             custo: 50,
             recarga: 20.0,
-            desbloqueada_inicial: 1
+            desbloqueada_inicial: 0
         },
         triplervilha: {
             nome: "Triplervilha",

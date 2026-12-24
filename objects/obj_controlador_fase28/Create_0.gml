@@ -14,7 +14,7 @@ if (!variable_global_exists("plantas_escolhidas") || !ds_exists(global.plantas_e
 // 2. CONTROLE DE PROGRESSO DA FASE 28
 // ====================================================================
 zumbis_nascidos = 0;
-total_fase = 45; // Quantidade de zumbis para vencer a fase
+total_fase = 180; // Quantidade de zumbis para vencer a fase
 
 // Controle de tempo para início do ataque
 tempo_preparacao = 30000000; // Cronômetro de 30 segundos

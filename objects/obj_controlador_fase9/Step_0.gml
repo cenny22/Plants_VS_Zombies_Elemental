@@ -73,7 +73,7 @@ if (global.fase_iniciada)
 }
 
 // ============================================================
-// 4. CONDICAO DE VITORIA
+// 4. CONDIÇÃO DE VITÓRIA (MÁXIMO 1 VITÓRIA POR FASE)
 // ============================================================
 if (fase_etapa == 7 && !fase_vencida)
 {
@@ -81,19 +81,28 @@ if (fase_etapa == 7 && !fase_vencida)
     {
         fase_vencida = true;
         if (!variable_global_exists("vitorias")) global.vitorias = 0;
+        if (!variable_global_exists("fases_concluidas") || !ds_exists(global.fases_concluidas, ds_type_map))
+        {
+            global.fases_concluidas = ds_map_create();
+        }
 
-        global.vitorias += 1;
+        // Identificador único da fase atual (usa o nome da room atual)
+        var chave_fase = room_get_name(room);
+
+        if (!ds_map_exists(global.fases_concluidas, chave_fase) || !ds_map_find_value(global.fases_concluidas, chave_fase))
+        {
+            ds_map_replace(global.fases_concluidas, chave_fase, true);
+            global.vitorias += 1;
+        }
 
         alarm[0] = -1;
         alarm[1] = -1;
         alarm[2] = -1;
-        alarm[4] = -1;
-        alarm[5] = -1;
         global.fase_iniciada = false;
 
-        ds_map_replace(global.plantas_liberadas, "repelecao", true);
         room_goto(Room_fases_planta);
     }
 }
+
 
 #endregion

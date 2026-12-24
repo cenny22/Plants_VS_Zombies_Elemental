@@ -1,5 +1,5 @@
 if (instance_exists(other)) {
-    other.hp -= dano;
+    other.hp -= 40;
 }
 
 instance_destroy();

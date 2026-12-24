@@ -139,7 +139,24 @@ function scr_dialogo()
                 },
                 {
                     personagem: "dave",
-                    fala: "Como é que a comida chega no estômago desse bicho? Deve demorar uns três dias de viagema."
+                    fala: "Como é que a comida chega no estômago desse bicho? Deve demorar uns três dias de viagem."
+                }
+            ];
+        break;
+		
+		        case Room_fase21_planta:
+            texto = [
+                {
+                    personagem: "dave",
+                    fala: "EICHA, esses ispantaios tãn derchano nossas prantas ispetadinhas."
+				},
+                {
+                    personagem: "penny",
+                    fala: "Não se preocupe Dave, nós colocamos um sistema inteligente nos nossos carrinhos, pode deixar os primeiros zumbis avançarem."
+                },
+                {
+                    personagem: "dave",
+                    fala: "IRRA!"
                 }
             ];
         break;

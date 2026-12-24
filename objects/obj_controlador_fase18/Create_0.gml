@@ -30,8 +30,8 @@ zumbis_intermediarios = [obj_zumbi_basico];
 
 // Quantidade de zumbis em cada horda
 qtd_horda1 = 20;
-qtd_horda2 = 40;
-qtd_horda3 = 60;
+qtd_horda2 = 20;
+qtd_horda3 = 20;
 
 // Fluxo da Fase:
 // 0: Espera inicio | 1: Pre-Horda 1 (zumbi_inicial) | 2: Horda 1

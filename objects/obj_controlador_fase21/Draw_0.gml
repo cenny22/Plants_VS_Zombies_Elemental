@@ -1,5 +1,13 @@
 #region DRAW
 
+if (variable_global_exists("bloqueio_plantio_fase21") && global.bloqueio_plantio_fase21)
+{
+    draw_set_color(c_yellow);
+    draw_text(50, 50, "Não precisa plantar ainda, já se foram: " + string(global.zumbis_mortos) + " zumbis, alvo:5");
+    draw_set_color(c_white);
+}
+
+
 function draw_text_outline(x, y, texto, cor_texto, cor_borda, espessura) {
     draw_set_color(cor_borda);
 

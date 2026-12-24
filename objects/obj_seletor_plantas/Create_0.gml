@@ -15,6 +15,20 @@ if (room == Room_fase13_planta) {
     }
 }
 
+// Bloqueio do Girassol na Fase 28
+if (room == Room_fase28_planta) {
+    var pos_girassol = ds_list_find_index(global.plantas_escolhidas, "girassol");
+    if (pos_girassol != -1) {
+        ds_list_delete(global.plantas_escolhidas, pos_girassol);
+    }
+}
+
+// Regra especial da Fase 29: bloqueia todas as outras plantas, deixando só "trepaervilha"
+if (room == Room_fase29_planta) {
+    ds_list_clear(global.plantas_escolhidas);
+    ds_list_add(global.plantas_escolhidas, "trepaervilha");
+}
+
 // Ordem exata conforme declarado em plantas_criar_catalogo()
 lista_ids_plantas = [
     "disparervilha",

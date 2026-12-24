@@ -53,6 +53,12 @@ if (planta_inspecionada_id != "" && point_in_rectangle(mx, my, btn_x1, btn_y1, b
     if (variable_global_exists("plantas_liberadas") && ds_exists(global.plantas_liberadas, ds_type_map)) {
         desb = ds_map_find_value(global.plantas_liberadas, planta_inspecionada_id);
     }
+    if (planta_inspecionada_id == "girassol" && room == Room_fase28_planta) {
+        desb = false;
+    }
+    if (room == Room_fase29_planta) {
+        desb = (planta_inspecionada_id == "trepaervilha");
+    }
 
     if (desb == true) {
         var pos = ds_list_find_index(global.plantas_escolhidas, planta_inspecionada_id);
@@ -61,7 +67,10 @@ if (planta_inspecionada_id != "" && point_in_rectangle(mx, my, btn_x1, btn_y1, b
                 ds_list_add(global.plantas_escolhidas, planta_inspecionada_id);
             }
         } else {
-            ds_list_delete(global.plantas_escolhidas, pos);
+            // Na Fase 29, não permite remover a trepaervilha se for a única na barra
+            if (!(room == Room_fase29_planta && planta_inspecionada_id == "trepaervilha" && ds_list_size(global.plantas_escolhidas) <= 1)) {
+                ds_list_delete(global.plantas_escolhidas, pos);
+            }
         }
     }
     exit;

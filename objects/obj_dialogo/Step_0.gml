@@ -37,10 +37,6 @@ if (!som_iniciado)
         var tempos_dave = [0.00, 2.20, 6.18, 60.00];
         tempo_inicio = tempos_dave[irandom(array_length(tempos_dave) - 1)];
     }
-    else if (personagem_atual == "Dr. Zumbão")
-    {
-        som_voz_atual = noone;
-    }
 
     if (som_voz_atual != noone)
     {

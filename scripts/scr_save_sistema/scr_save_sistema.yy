@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"scr_save_sistema",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"scr_save_sistema",
+  "parent":{
+    "name":"Sistema",
+    "path":"folders/Sistema.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

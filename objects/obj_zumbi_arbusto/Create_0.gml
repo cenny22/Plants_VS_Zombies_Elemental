@@ -4,7 +4,7 @@ speed = vel_padrao;
 direction = 180; // Anda para a esquerda
 
 // Atributos de combate
-hp_maximo = 190; // Vida considerável quando revelado
+hp_maximo = 160; // Vida considerável quando revelado
 hp = hp_maximo;
 
 danos_timer = 0;// ============================================================
@@ -17,7 +17,7 @@ velocidade_atual = vel_padrao; // Variável usada pelo controle de movimento e p
 speed = 0;                   // Zerado para não conflitar com a movimentação manual por x += velocidade_atual
 
 // Atributos de combate
-hp_maximo = 190;             // Vida considerável
+hp_maximo = 160;             // Vida considerável
 hp = hp_maximo;
 
 danos_timer = 0;

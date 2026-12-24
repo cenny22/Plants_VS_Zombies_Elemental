@@ -1,3 +1,9 @@
+if (variable_global_exists("bloqueio_plantio_fase21") && global.bloqueio_plantio_fase21)
+{
+    exit;
+}
+
+
 // ============================================================
 // OBJ_QUADRADO_GRID — LEFT PRESSED
 // PLANTAR A PLANTA SELECIONADA (PERMITE MÚLTIPLAS PLANTAS)

@@ -1,2 +1,5 @@
 event_inherited();
-global.sois -= 500;
+if (variable_global_exists("sois"))
+{
+    global.sois -= 500;
+}

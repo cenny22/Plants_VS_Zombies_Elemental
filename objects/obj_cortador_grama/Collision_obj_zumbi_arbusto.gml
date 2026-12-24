@@ -7,5 +7,6 @@ if (!ativado) {
 with (other) 
 {
     destruido_por_carrinho = true;
+	global.zumbis_mortos++
 	instance_destroy();
 }

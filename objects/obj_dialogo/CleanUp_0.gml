@@ -2,7 +2,6 @@ with(obj_pe_dave)
 {
 	instance_destroy(obj_pe_dave);
 	instance_destroy(obj_penny);
-	instance_destroy(obj_pe_zumba)
 }
 #region OBJ_DIALOGO — CLEAN UP
 

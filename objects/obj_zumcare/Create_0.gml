@@ -6,16 +6,20 @@ hp_maximo = 300;
 
 vel = -1.5;
 velocidade_salva = vel;
-speed = vel; 
+hspeed = 0;
+speed = 0;
 
-// Configuração do Timer de Caminhada (igual à Girafa)
-tempo_caminhada = 5; 
+// Posição X dentro do mapa onde ele entra e para (ajuste conforme seu grid/room)
+x_parada = room_width - 240;
+
+// Configuração do Timer de Caminhada (fallback caso queira parar por tempo também)
+tempo_caminhada = 5;
 parado = false;
-cooldown_ataque = 10; 
+cooldown_ataque = 10;
 
 // Controle da mecânica especial de morte
-em_investida = false; // Indica se está no modo de destruição total
-vel_investida = -4; // Velocidade rápida para atravessar a fileira
+em_investida = false;
+vel_investida = -4;
 
-// Dispara o alarme de parada inicial
+// Alarme de parada (opcional como fallback)
 alarm[1] = game_get_speed(gamespeed_fps) * tempo_caminhada;
